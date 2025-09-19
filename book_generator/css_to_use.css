@@ -1,0 +1,287 @@
+/* Print-friendly CSS for Backlog Sweeper Book */
+
+@media print {
+    /* Page setup */
+    @page {
+        size: letter;
+        margin: 1in;
+        @bottom-right {
+            content: counter(page);
+        }
+    }
+    
+    @page :first {
+        @bottom-right {
+            content: none;
+        }
+    }
+    
+    /* Force page breaks */
+    div[style*="page-break-after"] {
+        page-break-after: always !important;
+    }
+    
+    /* Typography */
+    body {
+        font-family: "Georgia", "Times New Roman", serif;
+        font-size: 11pt;
+        line-height: 1.6;
+        color: #000;
+        background: white;
+    }
+    
+    /* Headings */
+    h1 {
+        font-size: 16pt;
+        margin-top: 0;
+        margin-bottom: 18pt;
+        page-break-after: avoid;
+        font-weight: bold;
+    }
+    
+    h1:first-of-type {
+        page-break-before: always;
+    }
+    
+    h2 {
+        font-size: 14pt;
+        margin-top: 18pt;
+        margin-bottom: 12pt;
+        page-break-after: avoid;
+        font-weight: bold;
+    }
+    
+    h3 {
+        font-size: 13pt;
+        margin-top: 12pt;
+        margin-bottom: 8pt;
+        page-break-after: avoid;
+        font-weight: bold;
+    }
+    
+    h4 {
+        font-size: 12pt;
+        margin-top: 10pt;
+        margin-bottom: 6pt;
+        page-break-after: avoid;
+        font-weight: bold;
+    }
+    h5 {
+	font-size: 11pt;
+	margin-top: 9pt;
+	margin-bottom: 5pt;
+	page-break-after: avoid;
+	font-weight: bold;
+    }
+    
+    /* Paragraphs */
+    p {
+        margin: 0 0 10pt 0;
+        text-align: justify;
+        orphans: 3;
+        widows: 3;
+    }
+    
+    /* Lists */
+    ul, ol {
+        margin: 10pt 0;
+        padding-left: 20pt;
+    }
+    
+    li {
+        margin: 4pt 0;
+        page-break-inside: avoid;
+    }
+    
+    /* Code blocks */
+    pre {
+        font-family: "Courier New", Consolas, monospace;
+        font-size: 8pt;
+        background-color: #f9f9f9;
+        border: 1px solid #d1d1d1;
+        padding: 6pt;
+        margin: 6pt 0;
+        overflow-wrap: normal;
+        white-space: pre;
+        line-height: 1.2;
+        /* Don't force page breaks for small code blocks */
+        widows: 2;
+        orphans: 2;
+    }
+    
+    pre code {
+        font-family: "Courier New", Consolas, monospace;
+        font-size: 8pt;
+        background-color: transparent;
+        padding: 0;
+        display: block;
+        white-space: pre;
+        line-height: 1.2;
+    }
+    
+    /* Inline code */
+    p code, li code, td code {
+        font-family: "Courier New", Consolas, monospace;
+        font-size: 9pt;
+        background-color: #f5f5f5;
+        padding: 1pt 3pt;
+        border: 1px solid #e1e1e1;
+        border-radius: 2pt;
+    }
+    
+    /* Tables */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15pt 0;
+        page-break-inside: avoid;
+    }
+    
+    th, td {
+        border: 1px solid #ddd;
+        padding: 6pt;
+        text-align: left;
+        font-size: 10pt;
+    }
+    
+    th {
+        background-color: #f0f0f0;
+        font-weight: bold;
+    }
+    
+    /* Links */
+    a {
+        color: #000;
+        text-decoration: underline;
+    }
+    
+    a[href^="http"]:after {
+        content: " (" attr(href) ")";
+        font-size: 8pt;
+        font-style: italic;
+    }
+    
+    a[href^="#"]:after {
+        content: none;
+    }
+    
+    /* Blockquotes */
+    blockquote {
+        margin: 10pt 0 10pt 20pt;
+        padding-left: 10pt;
+        border-left: 3pt solid #ccc;
+        font-style: italic;
+    }
+    
+    /* Horizontal rules */
+    hr {
+        border: none;
+        border-top: 1pt solid #ccc;
+        margin: 15pt 0;
+        page-break-after: avoid;
+    }
+    
+    /* Table of Contents */
+    #table-of-contents {
+        page-break-after: always;
+    }
+    
+    #table-of-contents ul {
+        list-style: none;
+        padding-left: 0;
+    }
+    
+    #table-of-contents ul ul {
+        padding-left: 20pt;
+    }
+    
+    #table-of-contents a {
+        text-decoration: none;
+        color: #000;
+    }
+    
+    #table-of-contents a:after {
+        content: leader(".") target-counter(attr(href), page);
+    }
+    
+    /* Hide elements not needed in print */
+    nav, 
+    .no-print,
+    .navigation,
+    .breadcrumbs {
+        display: none;
+    }
+}
+
+/* Screen styles for preview */
+@media screen {
+    body {
+        max-width: 8.5in;
+        margin: 0 auto;
+        padding: 0.5in;
+        font-family: "Georgia", serif;
+        line-height: 1.6;
+        background: #f9f9f9;
+    }
+    
+    .page {
+        background: white;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        padding: 1in;
+        margin-bottom: 0.5in;
+        min-height: 11in;
+    }
+    
+    h1 {
+        color: #2c3e50;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 10px;
+    }
+    
+    h2 {
+        color: #34495e;
+        margin-top: 30px;
+    }
+    
+    h3 {
+        color: #34495e;
+    }
+    
+    pre {
+        background-color: #f8f8f8;
+        border: 1px solid #ddd;
+        border-radius: 3px;
+        padding: 10px;
+        overflow-x: auto;
+    }
+    
+    code {
+        background-color: #f0f0f0;
+        padding: 2px 4px;
+        border-radius: 2px;
+        font-size: 90%;
+    }
+    
+    blockquote {
+        border-left: 4px solid #3498db;
+        padding-left: 15px;
+        color: #555;
+        font-style: italic;
+    }
+    
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 20px 0;
+    }
+    
+    th, td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+    }
+    
+    th {
+        background-color: #f2f2f2;
+    }
+}
